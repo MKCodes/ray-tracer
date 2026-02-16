@@ -45,6 +45,11 @@ public:
         return *this *= 1/t;
     }
 
+    bool near_zero() const {
+        const auto s = 1e-8;
+        return (fabs(e[0]) < s) && (fabs(e[1]) < s) && (fabs(e[2]) < s);
+    }
+
     // Length of vector
     double length() const {
         return std::sqrt(length_squared());
@@ -88,6 +93,7 @@ inline vec3 operator*(const vec3& v, double t) {
 inline vec3 operator/(const vec3& v, double t) {
     return (1/t) * v;
 }
+
 
 // Dot product
 inline double dot(const vec3& u, const vec3& v) {

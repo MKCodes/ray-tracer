@@ -2,15 +2,23 @@
 #define HITTABLE_H
 
 #include "ray.h"
+#include <memory>
 
-// Structure to store hit information
+class material;  // Forward declaration
+
 struct hit_record {
-    point3 p;       // Hit point
-    vec3 normal;    // Normal at hit point
-    double t;       // Distance along ray
+    point3 p;
+    vec3 normal;
+    std::shared_ptr<material> mat_ptr;  // NEW: Store material
+    double t;
+    bool front_face;  // NEW: Track which side we hit
+    
+    inline void set_face_normal(const ray& r, const vec3& outward_normal) {
+        front_face = dot(r.direction(), outward_normal) < 0;
+        normal = front_face ? outward_normal : -outward_normal;
+    }
 };
 
-// Abstract base class for anything a ray can hit
 class hittable {
 public:
     virtual ~hittable() = default;
